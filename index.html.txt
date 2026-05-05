@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nabeel Sheikh | Battery Service Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary: #10b981;
+            --primary-hover: #059669;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--primary);
+            z-index: 100;
+            width: 0%;
+        }
+
+        .profile-blob {
+            position: relative;
+        }
+        
+        .profile-blob::after {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border: 2px solid #10b981;
+            border-radius: 24px;
+            z-index: -1;
+            opacity: 0.3;
+            transform: rotate(-3deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+    <div id="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 left-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold gradient-text">NABEEL.S</a>
+            
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="hover:text-emerald-500 transition">Home</a>
+                <a href="#about" class="hover:text-emerald-500 transition">Expertise</a>
+                <a href="#experience" class="hover:text-emerald-500 transition">Experience</a>
+                <a href="#contact" class="hover:text-emerald-500 transition">Contact</a>
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="md:hidden flex items-center space-x-4">
+                <button id="theme-toggle-mobile" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+                <button id="mobile-menu-btn" class="text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 px-6 py-4 border-t dark:border-slate-800">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="mobile-link py-2">Home</a>
+                <a href="#about" class="mobile-link py-2">Expertise</a>
+                <a href="#experience" class="mobile-link py-2">Experience</a>
+                <a href="#contact" class="mobile-link py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1 space-y-6 text-center md:text-left">
+                <div class="inline-flex items-center space-x-2 bg-emerald-100 dark:bg-emerald-900/30 px-3 py-1 rounded-full text-emerald-600 dark:text-emerald-400 text-xs font-bold tracking-widest uppercase">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span>Battery Service Engineer</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+                    Nabeel Sheikh <br/><span class="gradient-text">Mahammad</span>
+                </h1>
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-xl">
+                    Expert in lithium-ion technology, battery testing, and PCB assembly. Over 5 years of experience optimizing EV performance across UAE, India, and West Africa.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-4">
+                    <a href="#experience" class="bg-emerald-600 text-white px-8 py-3 rounded-full hover:bg-emerald-700 transition shadow-lg shadow-emerald-500/20">View Experience</a>
+                    <a href="#contact" class="border border-slate-300 dark:border-slate-700 px-8 py-3 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition">Get In Touch</a>
+                </div>
+                <div class="flex space-x-6 pt-4 justify-center md:justify-start text-2xl text-slate-400">
+                    <a href="https://www.linkedin.com/in/nabeel-sheikh-71b1b4a1" target="_blank" class="hover:text-emerald-500 transition"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:sheikhnabeel0214@gmail.com" class="hover:text-emerald-500 transition"><i class="fas fa-envelope"></i></a>
+                    <span class="text-sm self-center font-medium"><i class="fas fa-map-marker-alt mr-2"></i>Dubai, UAE</span>
+                </div>
+            </div>
+            <div class="flex-1 relative profile-blob">
+                <!-- Background Blob Decoration -->
+                <div class="w-64 h-64 md:w-96 md:h-96 rounded-full bg-gradient-to-tr from-emerald-500 to-blue-500 absolute -z-10 blur-3xl opacity-20 animate-pulse"></div>
+                
+                <!-- Actual Photo -->
+                <div class="relative w-64 h-80 md:w-80 md:h-96 mx-auto overflow-hidden rounded-3xl shadow-2xl border-4 border-white dark:border-slate-800 bg-slate-200 dark:bg-slate-800">
+                    <img src="./Passport And Photo_4.jpg" 
+                         alt="Nabeel Sheikh Mahammad" 
+                         class="w-full h-full object-cover transition duration-500 hover:scale-105"
+                         onerror="this.src='https://via.placeholder.com/400x500?text=Nabeel+Sheikh'; this.onerror=null;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section id="about" class="py-24 bg-slate-100 dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Core Expertise</h2>
+                <div class="h-1 w-20 bg-emerald-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <p class="text-lg leading-relaxed">
+                        Battery Service Engineer with 5+ years of specialized expertise in cell testing, capacity analysis, and PCB assembly. I have a proven track record in diagnosing BMS faults and optimizing workflows for leading firms like <b>Ather Energy</b>, <b>Sun Mobility</b>, and <b>Bosch</b>.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm">
+                            <h3 class="font-bold text-emerald-500 text-xl">5+ Years</h3>
+                            <p class="text-sm text-slate-500">Industry Experience</p>
+                        </div>
+                        <div class="p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm">
+                            <h3 class="font-bold text-emerald-500 text-xl">4+</h3>
+                            <p class="text-sm text-slate-500">Global Regions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <h3 class="text-xl font-semibold">Technical Skills</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 rounded-lg text-sm font-medium">BMS Management</span>
+                        <span class="px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 rounded-lg text-sm font-medium">PEAK CAN Analysis</span>
+                        <span class="px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 rounded-lg text-sm font-medium">Lithium-ion Testing</span>
+                        <span class="px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 rounded-lg text-sm font-medium">PCB Assembly</span>
+                        <span class="px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 rounded-lg text-sm font-medium">Kaizen/5S</span>
+                        <span class="px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 rounded-lg text-sm font-medium">Fault Diagnosis</span>
+                        <span class="px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 rounded-lg text-sm font-medium">Quality Control</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Professional Journey</h2>
+                <p class="text-slate-500">Major roles and contributions</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Dubai Role -->
+                <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-emerald-500">Battery Service Engineer</h3>
+                            <p class="text-slate-600 dark:text-slate-300 font-semibold">Dubai, UAE</p>
+                        </div>
+                        <p class="text-slate-400">2025 - Present</p>
+                    </div>
+                    <ul class="list-disc ml-5 space-y-2 text-sm text-slate-500">
+                        <li>Maintenance and inspection of Lithium-ion batteries for peak efficiency.</li>
+                        <li>Advanced diagnostics of battery faults, thermal management, and voltage irregularities.</li>
+                        <li>Coordinating replacements to ensure minimal downtime for electric two-wheelers.</li>
+                    </ul>
+                </div>
+
+                <!-- SPIRO Role -->
+                <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm card-hover">
+                    <div class="flex flex-col md:flex-row md:justify-between mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-emerald-500">Senior Battery Technician</h3>
+                            <p class="text-slate-600 dark:text-slate-300 font-semibold">SPIRO TOGO, West Africa</p>
+                        </div>
+                        <p class="text-slate-400">2023 - 2025</p>
+                    </div>
+                    <ul class="list-disc ml-5 space-y-2 text-sm text-slate-500">
+                        <li>Calibrated Peak CAN tools for vehicle diagnostics and performance testing.</li>
+                        <li>Implemented streamlined workflows and automated data logging to reduce downtime.</li>
+                        <li>Led Kaizen initiatives and 5S/6S methodologies for process enhancement.</li>
+                    </ul>
+                </div>
+
+                <!-- Previous Roles Grid -->
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold">Sun Mobility</h4>
+                        <p class="text-xs text-slate-400 mb-2">2022-2023 | India</p>
+                        <p class="text-sm text-slate-500 italic">Identified and fixed BMS faults & thermal issues in Li-ion packs.</p>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold">Ather Energy</h4>
+                        <p class="text-xs text-slate-400 mb-2">2020-2022 | India</p>
+                        <p class="text-sm text-slate-500 italic">Assembled Ather 450X/450S components and troubleshot electrical systems.</p>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold">Bosch Automotive</h4>
+                        <p class="text-xs text-slate-400 mb-2">2019-2020 | India</p>
+                        <p class="text-sm text-slate-500 italic">PCB Assembly and quality assurance using X-ray methods.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-emerald-600 text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-8">Work Together?</h2>
+            <p class="text-emerald-100 text-lg mb-12">I'm available for technical consultation or service engineering roles in the EV space.</p>
+            
+            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 text-left">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-emerald-200">Email Me</p>
+                            <p class="font-bold">sheikhnabeel0214@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-emerald-200">Call Me</p>
+                            <p class="font-bold text-sm md:text-base">+91-9741768717 / +971-547577416</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form id="contact-form" class="space-y-4 text-left">
+                    <input type="text" placeholder="Your Name" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 outline-none focus:bg-white/20 transition placeholder:text-emerald-200">
+                    <textarea rows="4" placeholder="Your Message" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 outline-none focus:bg-white/20 transition placeholder:text-emerald-200"></textarea>
+                    <button type="submit" class="w-full bg-white text-emerald-600 py-4 rounded-full font-bold hover:bg-emerald-50 transition">
+                        Send Inquiry
+                    </button>
+                </form>
+                <div id="form-message" class="hidden mt-6 p-4 bg-emerald-500/20 border border-emerald-500/50 rounded-xl text-emerald-100">
+                    Message sent! I'll get back to you soon.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div>
+                <a href="#" class="text-xl font-bold gradient-text uppercase">Nabeel Sheikh</a>
+                <p class="text-slate-500 text-sm mt-2">© 2025 | Dubai, UAE</p>
+                <p class="text-slate-400 text-xs mt-1">ECE Diploma (Pursuing) | ITI Electronics Mechanic</p>
+            </div>
+            
+            <div class="flex space-x-6">
+                <a href="https://www.linkedin.com/in/nabeel-sheikh-71b1b4a1" class="text-slate-400 hover:text-emerald-500 transition"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:sheikhnabeel0214@gmail.com" class="text-slate-400 hover:text-emerald-500 transition"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+        const html = document.documentElement;
+
+        function toggleDarkMode() {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        themeToggle.addEventListener('click', toggleDarkMode);
+        themeToggleMobile.addEventListener('click', toggleDarkMode);
+
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        }
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('glass', 'shadow-md');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('glass', 'shadow-md');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + "%";
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Contact Form Handling
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.classList.add('opacity-50', 'pointer-events-none');
+            setTimeout(() => {
+                contactForm.reset();
+                contactForm.classList.add('hidden');
+                formMessage.classList.remove('hidden');
+            }, 1000);
+        });
+
+        // Reveal animations on scroll
+        const revealElements = document.querySelectorAll('section, div.card-hover');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            revealObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
